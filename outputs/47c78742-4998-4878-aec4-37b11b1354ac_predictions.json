@@ -1,0 +1,204 @@
+{
+  "image_path": "/kaggle/working/VLM-Anatomical-Region-Extraction/data/images/47c78742-4998-4878-aec4-37b11b1354ac.png",
+  "model_name": "openai/clip-vit-base-patch32",
+  "predictions": [
+    {
+      "prompt": "right upper lung zone",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_00_right_upper_lung_zone.png"
+    },
+    {
+      "prompt": "right mid lung zone",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_01_right_mid_lung_zone.png"
+    },
+    {
+      "prompt": "right lower lung zone",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_02_right_lower_lung_zone.png"
+    },
+    {
+      "prompt": "left upper lung zone",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        420,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_03_left_upper_lung_zone.png"
+    },
+    {
+      "prompt": "left mid lung zone",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_04_left_mid_lung_zone.png"
+    },
+    {
+      "prompt": "left lower lung zone",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_05_left_lower_lung_zone.png"
+    },
+    {
+      "prompt": "right hilar region",
+      "score": 0.9999999403953552,
+      "bbox_xyxy": [
+        687,
+        0,
+        1024,
+        670
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_06_right_hilar_region.png"
+    },
+    {
+      "prompt": "left hilar region",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        736,
+        0,
+        1024,
+        587
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_07_left_hilar_region.png"
+    },
+    {
+      "prompt": "trachea",
+      "score": 0.9999999403953552,
+      "bbox_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_08_trachea.png"
+    },
+    {
+      "prompt": "aortic arch",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        636,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_09_aortic_arch.png"
+    },
+    {
+      "prompt": "cardiomediastinal silhouette",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_10_cardiomediastinal_silhouette.png"
+    },
+    {
+      "prompt": "right hemidiaphragm",
+      "score": 0.9999999403953552,
+      "bbox_xyxy": [
+        0,
+        431,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_11_right_hemidiaphragm.png"
+    },
+    {
+      "prompt": "left hemidiaphragm",
+      "score": 0.9999999403953552,
+      "bbox_xyxy": [
+        0,
+        441,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_12_left_hemidiaphragm.png"
+    },
+    {
+      "prompt": "right costophrenic angle",
+      "score": 0.9999999403953552,
+      "bbox_xyxy": [
+        0,
+        410,
+        531,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_13_right_costophrenic_angle.png"
+    },
+    {
+      "prompt": "left costophrenic angle",
+      "score": 0.9999999403953552,
+      "bbox_xyxy": [
+        682,
+        470,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_14_left_costophrenic_angle.png"
+    },
+    {
+      "prompt": "right clavicle",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        0,
+        257,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_15_right_clavicle.png"
+    },
+    {
+      "prompt": "left clavicle",
+      "score": 0.9999999403953552,
+      "bbox_xyxy": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_16_left_clavicle.png"
+    },
+    {
+      "prompt": "carina",
+      "score": 0.9999998807907104,
+      "bbox_xyxy": [
+        700,
+        0,
+        1024,
+        864
+      ],
+      "heatmap_path": "outputs/47c78742-4998-4878-aec4-37b11b1354ac_17_carina.png"
+    }
+  ]
+}
