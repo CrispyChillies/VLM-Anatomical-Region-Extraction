@@ -1,0 +1,18 @@
+right upper lung zone
+right mid lung zone
+right lower lung zone
+left upper lung zone
+left mid lung zone
+left lower lung zone
+right hilar region
+left hilar region
+trachea
+aortic arch
+cardiomediastinal silhouette
+right hemidiaphragm
+left hemidiaphragm
+right costophrenic angle
+left costophrenic angle
+right clavicle
+left clavicle
+carina
