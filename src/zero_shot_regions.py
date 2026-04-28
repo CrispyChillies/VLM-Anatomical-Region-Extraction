@@ -24,7 +24,10 @@ class RegionPrediction:
 
 class ZeroShotRegionLocalizer:
     def __init__(self, model_name: str, device: str | None = None) -> None:
-        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        if device is None or device == "auto":
+            self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        else:
+            self.device = device
         self.model_name = model_name
         self.processor = AutoProcessor.from_pretrained(model_name)
         self.model = CLIPModel.from_pretrained(model_name).to(self.device)
@@ -47,12 +50,16 @@ class ZeroShotRegionLocalizer:
             text_features = self.model.get_text_features(**inputs)
         return F.normalize(text_features, dim=-1)
 
-    def encode_image_patches(self, image: Image.Image) -> tuple[torch.Tensor, tuple[int, int], np.ndarray]:
+    def encode_image_patches(
+        self, image: Image.Image
+    ) -> tuple[torch.Tensor, tuple[int, int], np.ndarray]:
         inputs = self.processor(images=image, return_tensors="pt")
         pixel_values = inputs["pixel_values"].to(self.device)
 
         with torch.no_grad():
-            vision_outputs = self.model.vision_model(pixel_values=pixel_values, output_hidden_states=False)
+            vision_outputs = self.model.vision_model(
+                pixel_values=pixel_values, output_hidden_states=False
+            )
 
         hidden = vision_outputs.last_hidden_state[0]
         patch_tokens = hidden[1:]
@@ -66,7 +73,9 @@ class ZeroShotRegionLocalizer:
         np_image = np.array(image)
         return patch_tokens, patch_grid, np_image
 
-    def prompt_heatmaps(self, image: Image.Image, prompts: list[str]) -> tuple[np.ndarray, list[float], np.ndarray]:
+    def prompt_heatmaps(
+        self, image: Image.Image, prompts: list[str]
+    ) -> tuple[np.ndarray, list[float], np.ndarray]:
         text_features = self.encode_text(prompts)
         patch_tokens, patch_grid, np_image = self.encode_image_patches(image)
 
@@ -78,7 +87,9 @@ class ZeroShotRegionLocalizer:
         scores = []
         for idx in range(len(prompts)):
             prompt_map = sim[idx]
-            prompt_map = (prompt_map - prompt_map.min()) / (prompt_map.max() - prompt_map.min() + 1e-8)
+            prompt_map = (prompt_map - prompt_map.min()) / (
+                prompt_map.max() - prompt_map.min() + 1e-8
+            )
             upsampled = cv2.resize(
                 prompt_map,
                 (np_image.shape[1], np_image.shape[0]),
@@ -98,7 +109,9 @@ class ZeroShotRegionLocalizer:
         thresh = threshold_otsu(heatmap_uint8)
         binary = (heatmap_uint8 >= thresh).astype(np.uint8) * 255
 
-        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(binary, connectivity=8)
+        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(
+            binary, connectivity=8
+        )
         if num_labels <= 1:
             return None
 
@@ -123,7 +136,9 @@ class ZeroShotRegionLocalizer:
         ax.imshow(heatmap, cmap="jet", alpha=0.35)
         if bbox_xyxy is not None:
             x1, y1, x2, y2 = bbox_xyxy
-            rect = plt.Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor="lime", linewidth=2)
+            rect = plt.Rectangle(
+                (x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor="lime", linewidth=2
+            )
             ax.add_patch(rect)
         ax.set_title(title)
         ax.axis("off")
