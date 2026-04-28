@@ -33,6 +33,27 @@ class ZeroShotRegionLocalizer:
         self.model = CLIPModel.from_pretrained(model_name).to(self.device)
         self.model.eval()
 
+    @staticmethod
+    def _extract_feature_tensor(output: Any) -> torch.Tensor:
+        if isinstance(output, torch.Tensor):
+            return output
+
+        for attr in ("text_embeds", "image_embeds", "pooler_output", "last_hidden_state"):
+            value = getattr(output, attr, None)
+            if isinstance(value, torch.Tensor):
+                if attr == "last_hidden_state":
+                    return value[:, 0]
+                return value
+
+        if hasattr(output, "to_tuple"):
+            for item in output.to_tuple():
+                if isinstance(item, torch.Tensor):
+                    return item[:, 0] if item.ndim == 3 else item
+
+        raise TypeError(
+            f"Could not extract a feature tensor from model output of type {type(output)!r}."
+        )
+
     def load_image(self, image_path: str | Path) -> Image.Image:
         image = Image.open(image_path).convert("RGB")
         return image
@@ -40,7 +61,6 @@ class ZeroShotRegionLocalizer:
     def encode_text(self, prompts: list[str]) -> torch.Tensor:
         inputs = self.processor(
             text=prompts,
-            images=None,
             return_tensors="pt",
             padding=True,
             truncation=True,
@@ -48,6 +68,7 @@ class ZeroShotRegionLocalizer:
         inputs = {k: v.to(self.device) for k, v in inputs.items()}
         with torch.no_grad():
             text_features = self.model.get_text_features(**inputs)
+            text_features = self._extract_feature_tensor(text_features)
         return F.normalize(text_features, dim=-1)
 
     def encode_image_patches(
@@ -62,6 +83,9 @@ class ZeroShotRegionLocalizer:
             )
 
         hidden = vision_outputs.last_hidden_state[0]
+        visual_projection = getattr(self.model, "visual_projection", None)
+        if visual_projection is not None:
+            hidden = visual_projection(hidden)
         patch_tokens = hidden[1:]
         patch_tokens = F.normalize(patch_tokens, dim=-1)
 
